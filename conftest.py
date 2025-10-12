@@ -7,15 +7,6 @@ from urls import Urls
 import allure
 
 
-@pytest.fixture()
-def user_methods():
-    return UsersMethods()
-
-
-@pytest.fixture()
-def order_methods():
-    return OrdersMethods()
-
 
 @pytest.fixture()
 def user_for_reg():
