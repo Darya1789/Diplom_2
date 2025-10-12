@@ -9,7 +9,8 @@ class TestOrders:
 
     @allure.title("Проверка создания заказа с авторизованным пользователем и с ингредиентами")
     @allure.description('Создаем пользователя, авторизуем пользователя, создаем заказ с ингредиентами')
-    def test_create_order_with_auth(self,order_methods, user_after_login):
+    def test_create_order_with_auth(self, user_after_login):
+        order_methods = OrdersMethods()
         with allure.step('Создаем и авторизуем пользователя'):
             data_user = user_after_login
         with allure.step('Получаем токен после логирования'):
@@ -19,7 +20,7 @@ class TestOrders:
         with allure.step('Отправляем запрос на создание закза'):
             response = order_methods.create_order(token, ingredient)
         with allure.step('Проверяем код ответа'):
-            assert response.status_code in (200, 201, 202)
+            assert response.status_code == 200
         with allure.step('Проверяем параментр success в тексте ответа'):
             assert 'success' in response.json()
             assert response.json().get('success') == True
@@ -29,7 +30,8 @@ class TestOrders:
 
     @allure.title('Проверка создания заказа без авторизации')
     @allure.description('Создаем заказ с ингредиентами без создания и логирования пользователя. отправка запроса без токена')
-    def test_create_order_without_auth(self, order_methods):
+    def test_create_order_without_auth(self):
+        order_methods = OrdersMethods()
         with allure.step('Определяем пустой токен'):
             token = ''
         with allure.step('Создаем список хешей ингредиентов'):
@@ -46,7 +48,8 @@ class TestOrders:
 
     @allure.title('Проверка создания заказа без ингредиентов')
     @allure.description('Создаем пользователя, авторизуем, отправляем запрос на создание заказа с упстым списком ингредиентов')
-    def test_create_order_witout_ingredients(self, order_methods, user_after_login):
+    def test_create_order_witout_ingredients(self, user_after_login):
+        order_methods = OrdersMethods()
         with allure.step('Создаем и логиним пользователя'):
             data_user = user_after_login
         with allure.step('Получаем токен авторизации после логина пользователя'):
@@ -65,7 +68,8 @@ class TestOrders:
 
     @allure.title('Проверка создания заказа с несуществующим хешем ингредиентов')  
     @allure.description('Создаем пользователя, логируем пользователя, отправляем запрос на созданием заказа со списокм несуществующих хешей')  
-    def test_create_with_invalid_hash_ingredient(self, order_methods, user_after_login):
+    def test_create_with_invalid_hash_ingredient(self, user_after_login):
+        order_methods = OrdersMethods()
         with allure.step('Создаем и логиним пользователя'):
             data_user = user_after_login
         with allure.step('Получаем токен после логирования'):

@@ -10,13 +10,14 @@ class TestUserLogin:
 
     @allure.title('Проверка логина существующего пользователя')
     @allure.description('Создаем пользователя, отправляем запрос на логин')
-    def test_user_login(self, user_methods: UsersMethods, user_for_login):
+    def test_user_login(self, user_for_login):
+        user_methods = UsersMethods()
         with allure.step('Создаем пользователя'):
             user_for_login = user_for_login
         with allure.step('Отправляем запрос на логин пользователя'):
             response = user_methods.login_user(user_for_login[1])
         with allure.step('Проверяем код ответа'):
-            assert response.status_code in (200, 201, 202)
+            assert response.status_code == 200
         with allure.step('Проверяем параментр success в тексте ответа'):
             assert 'success' in response.json()
             assert response.json()['success'] == True
@@ -26,7 +27,8 @@ class TestUserLogin:
     @allure.title('Проверка логина существующего пользователя без параметра {arg}')
     @allure.description('Создаем пользователя, обнуляем параметр, отправляем запрос на логин ')
     @pytest.mark.parametrize('arg', ['email', 'password'])
-    def test_user_login_without_args(self, arg, user_methods: UsersMethods, user_for_login):
+    def test_user_login_without_args(self, arg, user_for_login):
+        user_methods = UsersMethods()
         with allure.step('Создаем пользователя'):
             user = user_for_login[1]
         with allure.step(f'Обнуляем параметр {arg}'):
@@ -44,7 +46,8 @@ class TestUserLogin:
     @allure.title('Проверка логина существующего пользователя c неверным параметром {arg}')
     @allure.description('Создаем пользователя, изменяем один параметр на неверный, отправляем запрос на логин')
     @pytest.mark.parametrize('arg', ['email', 'password'])
-    def test_user_login_with_incorrect_arg(self, arg, user_methods: UsersMethods, user_for_login):
+    def test_user_login_with_incorrect_arg(self, arg, user_for_login):
+        user_methods = UsersMethods()
         with allure.step('Создаем пользователя'):
              user = user_for_login[1]
         with allure.step(f'Изменяем параметр {arg} на неверный'):

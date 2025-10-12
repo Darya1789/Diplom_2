@@ -1,5 +1,5 @@
 class Urls:
-    BASE_URL = 'https://stellarburgers.nomoreparties.site'
+    BASE_URL = 'https://stellarburgers.education-services.ru'
     REGISTER_USER_URL = f'{BASE_URL}/api/auth/register'
     LOGIN_USER_URL = f'{BASE_URL}/api/auth/login'
     DELETE_USER_URL = f'{BASE_URL}/api/auth/user'

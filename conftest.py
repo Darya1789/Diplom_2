@@ -18,7 +18,8 @@ def order_methods():
 
 
 @pytest.fixture()
-def user_for_reg(user_methods : UsersMethods):
+def user_for_reg():
+    user_methods = UsersMethods()
     user_reg, user_log = GenerateData.generate_user()
     yield user_reg, user_log
     response = user_methods.login_user(user_log)
@@ -29,13 +30,15 @@ def user_for_reg(user_methods : UsersMethods):
 
 
 @pytest.fixture()
-def user_for_login(user_methods, user_for_reg):
+def user_for_login(user_for_reg):
+    user_methods = UsersMethods()
     user_methods.register_user(user_for_reg[0])
     return user_for_reg
 
 
 @pytest.fixture()
-def user_after_login(user_methods, user_for_reg):
+def user_after_login(user_for_reg):
+    user_methods = UsersMethods()
     user_methods.register_user(user_for_reg[0])
     response = user_methods.login_user(user_for_reg[1])
     return response.json()
